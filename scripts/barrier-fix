@@ -1,0 +1,15 @@
+#!/bin/bash
+
+pkill barriers 2>/dev/null
+pkill barrierc 2>/dev/null
+
+systemctl --user reset-failed barrier-server
+systemctl --user reset-failed barrier-client
+
+systemctl --user restart barrier-server
+systemctl --user restart barrier-client
+
+sleep 2
+
+systemctl --user status barrier-server --no-pager
+systemctl --user status barrier-client --no-pager

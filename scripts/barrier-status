@@ -1,0 +1,12 @@
+#!/bin/bash
+
+echo "===== Barrier Server ====="
+systemctl --user status barrier-server --no-pager
+
+echo
+echo "===== Barrier Client ====="
+systemctl --user status barrier-client --no-pager
+
+echo
+echo "===== Listening Port 24800 ====="
+ss -tlnp | grep 24800 || echo "Port 24800 not listening"
